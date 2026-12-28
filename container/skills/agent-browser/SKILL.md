@@ -133,7 +133,7 @@ Retrying the same unbounded wait is what causes the hang.
 agent-browser find role button click --name "Submit"
 agent-browser find text "Sign In" click
 agent-browser find label "Email" fill "user@test.com"
-agent-browser find placeholder "Search" type "query"
+agent-browser find placeholder "Search" fill "query"
 ```
 
 ### Authentication with saved state

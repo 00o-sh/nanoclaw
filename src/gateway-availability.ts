@@ -13,7 +13,7 @@ export async function startGatewayAvailabilityMonitor(
   let previous: boolean | undefined;
   let timer: NodeJS.Timeout | undefined;
   const check = async () => {
-    let healthy = false;
+    let healthy: boolean;
     let timeout: NodeJS.Timeout | undefined;
     try {
       healthy = await Promise.race([

@@ -1,9 +1,11 @@
-FROM rust:1.93.0-alpine AS approval-summary
+FROM rust:1.100.1-alpine AS approval-summary
 WORKDIR /summary
 COPY _approval-summary/ ./
 RUN cargo test --locked && cargo build --release --locked
 
-FROM golang:1.26.1-bookworm AS build
+# Go 1.26.9 closes the connection after a refused CONNECT, which breaks the
+# proxy-auth retry (TestMissingProxyAuthChallengesAndAcceptsRetryOnSameConnection).
+FROM golang:1.26.8-bookworm AS build
 WORKDIR /src
 COPY go.mod go.sum ./
 RUN go mod download
@@ -11,7 +13,7 @@ COPY . .
 RUN go test ./cmd/iron-proxy ./internal/config ./internal/transform/grpc
 RUN cd _front-proxy && go test -mod=readonly ./... && CGO_ENABLED=0 go build -mod=readonly -trimpath -o /out/nanoclaw-iron-front .
 RUN CGO_ENABLED=0 go build -trimpath -o /out/iron-proxy ./cmd/iron-proxy
-FROM alpine:3.22
+FROM alpine:3.25
 RUN apk add --no-cache ca-certificates openssl
 COPY --from=build /out/iron-proxy /usr/local/bin/iron-proxy
 COPY --from=approval-summary /summary/target/release/gateway-approval-summary /usr/local/bin/gateway-approval-summary

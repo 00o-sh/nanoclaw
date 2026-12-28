@@ -206,7 +206,7 @@ async function applyMigration(db: DbDriver, migration: Migration): Promise<void>
   // no-op inside one); foreign_key_check runs INSIDE so a violating
   // recreate rolls back atomically with nothing committed.
   if (disableForeignKeys) raw!.pragma('foreign_keys = OFF');
-  let applied = false;
+  let applied: boolean;
   try {
     applied = await db.transaction(async () => {
       // Another process may have migrated since we selected the pending list.

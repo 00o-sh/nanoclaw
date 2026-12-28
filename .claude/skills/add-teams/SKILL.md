@@ -137,7 +137,7 @@ npm runs inside a pnpm script here and warns about every pnpm config var it
 inherits — pure noise; real errors still print.
 
 ```nc:run effect:external when:have_creds=no
-npm install -g @microsoft/teams.cli@3.0.2 --loglevel=error
+npm install -g @microsoft/teams.cli@3.1.0 --loglevel=error
 ```
 
 npm's global bin directory is not reliably on PATH (custom prefixes rarely
