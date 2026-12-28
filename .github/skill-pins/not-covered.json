@@ -8,19 +8,19 @@
       "why": "installs whatever version is newest; pin an exact version so it can be tracked"
     },
     {
-      "pin": "rust:1.93.0-alpine",
+      "pin": "rust:1.100.1-alpine",
       "kind": "container image (Dockerfile FROM)",
       "source": ".claude/skills/add-iron-proxy/assets/managed-proxy.Dockerfile",
       "why": "a base image; Dependabot's docker ecosystem could read a Dockerfile, not configured"
     },
     {
-      "pin": "golang:1.26.1-bookworm",
+      "pin": "golang:1.26.8-bookworm",
       "kind": "container image (Dockerfile FROM)",
       "source": ".claude/skills/add-iron-proxy/assets/managed-proxy.Dockerfile",
       "why": "a base image; Dependabot's docker ecosystem could read a Dockerfile, not configured"
     },
     {
-      "pin": "alpine:3.22",
+      "pin": "alpine:3.25",
       "kind": "container image (Dockerfile FROM)",
       "source": ".claude/skills/add-iron-proxy/assets/managed-proxy.Dockerfile",
       "why": "a base image; Dependabot's docker ecosystem could read a Dockerfile, not configured"
