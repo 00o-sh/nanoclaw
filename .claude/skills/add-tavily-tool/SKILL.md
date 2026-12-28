@@ -42,7 +42,7 @@ entry named `mcp-remote` is not already present:
 ```json
 {
   "name": "mcp-remote",
-  "version": "0.1.38"
+  "version": "0.19.1"
 }
 ```
 

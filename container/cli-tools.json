@@ -1,12 +1,12 @@
 [
   {
     "name": "agent-browser",
-    "version": "0.27.1",
+    "version": "0.45.1",
     "onlyBuilt": true
   },
   {
     "name": "@anthropic-ai/claude-code",
-    "version": "2.1.352",
+    "version": "2.1.358",
     "onlyBuilt": true
   }
 ]

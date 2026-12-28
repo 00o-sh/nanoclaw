@@ -446,7 +446,7 @@ export class DockerSessionDriver implements SessionDriver {
       log.warn('Failed to clean up pre-seam containers', { err });
     }
 
-    let names: string[] = [];
+    let names: string[];
     try {
       const out = this.#cli.run([
         'network',
